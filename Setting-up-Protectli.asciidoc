@@ -1,0 +1,8 @@
+= Hardware
+Protectli 4 Port, Intel Quad Core, AES-NI, 8GB RAM, 120GB mSATA SSD
+
+= Plan
+ - Default Firmware (because I can't be bothered and don't want to risk having to pay to restore firmware)
+ - Proxmox
+  - OpenSense
+  - PiHole
