@@ -5,7 +5,9 @@ https://smile.amazon.com/gp/product/B07G9NHRGQ/
 
 = Plan
 
-* Default Firmware (because I can't be bothered and don't want to risk having to pay to restore firmware)
+* Default Firmware because:
+** PCI Passthrough does not appear to be supported in Proxmox with coreboot
+** I can't be bothered and don't want to risk having to pay to restore firmware
 * Architecture 
 ----
 | Proxmox
@@ -25,3 +27,18 @@ udisksctl power-off -b /dev/sdb1
 ----
 [start=5]
 . Continue installation on device per https://protectli.com/kb/proxmox-ve-on-the-vault/
+.. Insert the USB installation drive into a USB port on the Vault
+.. Connect the WAN port to the Internet / DHCP server
+.. While powering up the Vault, press “F11” key and verify that it boots to the BIOS boot options screen
+.. Select the USB drive to boot from
+.. Verify the Vault boots to the Proxmox Welcome page
+.. Select “Install Proxmox VE” and verify it begins the installation process
+.. Follow the on screen installation prompts to accept the EULA and install Proxmox VE
+.. Select the target Disk
+.. Select the Country, Time Zone, and Keyboard
+.. Set the Password and Email
+.. Verify an IP Address is received on the WAN port (enp1s0)
+.. Accept and begin the installation
+.. Verify the installation completes and reboots to the login prompt
+.. Note the IP Address of the unit
+.. Login with user “root” and the password entered during installation
