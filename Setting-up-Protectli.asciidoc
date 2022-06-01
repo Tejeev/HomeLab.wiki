@@ -1,8 +1,10 @@
 = Hardware
-Protectli 4 Port, Intel Quad Core, AES-NI, 8GB RAM, 120GB mSATA SSD
+
+Protectli 4 Port, Intel Quad Core, AES-NI, 8GB RAM, 120GB mSATA SSD +
 https://smile.amazon.com/gp/product/B07G9NHRGQ/
 
 = Plan
+
 * Default Firmware (because I can't be bothered and don't want to risk having to pay to restore firmware)
 * Architecture 
 ----
@@ -10,3 +12,16 @@ https://smile.amazon.com/gp/product/B07G9NHRGQ/
 |--OpenSense
 |--PiHole
 ----
+
+= Setup
+== 1. Install Proxmox
+. Download Proxmox VE Installer iso from https://www.proxmox.com/en/downloads
+. `sha256sum proxmox-ve_*.iso` and compare to ISO page (like https://www.proxmox.com/en/downloads/item/proxmox-ve-7-2-iso-installer-bittorrent)
+. dd to flash drive -- `sudo dd bs=1M conv=fdatasync if=./proxmox-ve_7.2-1.iso of=/dev/sdb`
+. Eject drive +
+----
+umount /dev/sdb3
+udisksctl power-off -b /dev/sdb1
+----
+[start=5]
+. Continue installation on device per https://protectli.com/kb/proxmox-ve-on-the-vault/
