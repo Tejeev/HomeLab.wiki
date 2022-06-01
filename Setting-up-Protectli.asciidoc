@@ -42,3 +42,12 @@ udisksctl power-off -b /dev/sdb1
 .. Verify the installation completes and reboots to the login prompt
 .. Note the IP Address of the unit
 .. Login with user “root” and the password entered during installation
+
+== 2. Install OPNsense
+. Download amd64 / vga image from https://opnsense.org/download/
+. Flash to USB drive with: `sudo dd if=OPNsense-22.1.2-OpenSSL-vga-amd64.img of=/dev/sdb bs=16k`
+. Install in Proxmox VM with interfaces bridged 
+
+= References
+- https://www.reddit.com/r/Proxmox/comments/q4rs5h/proxmox_on_protectli_pfsense_and_pihole_on_its/
+- https://protectli.com/kb/how-to-install-opnsense-on-the-vault/
