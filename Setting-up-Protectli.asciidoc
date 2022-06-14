@@ -8,7 +8,7 @@ https://smile.amazon.com/gp/product/B07G9NHRGQ/
 * Default Firmware because:
 ** PCI Passthrough does not appear to be supported in Proxmox with coreboot
 ** I can't be bothered and don't want to risk having to pay to restore firmware
-* Architecture 
+* Architecture
 ----
 | Proxmox
 |--OpenSense
@@ -16,7 +16,11 @@ https://smile.amazon.com/gp/product/B07G9NHRGQ/
 ----
 
 = Setup
-== 1. Install Proxmox
+== 1. Install Utilities
+. Install vim, htop,
+
+
+== 2. Install Proxmox
 . Download Proxmox VE Installer iso from https://www.proxmox.com/en/downloads
 . `sha256sum proxmox-ve_*.iso` and compare to ISO page (like https://www.proxmox.com/en/downloads/item/proxmox-ve-7-2-iso-installer-bittorrent)
 . dd to flash drive -- `sudo dd bs=1M conv=fdatasync if=./proxmox-ve_7.2-1.iso of=/dev/sdb`
@@ -26,10 +30,24 @@ umount /dev/sdb3
 udisksctl power-off -b /dev/sdb1
 ----
 [start=5]
+. Plug WAN port to Internet / DHCP server
 . Check that BIOS is UEFI compliant
 . Disable quiet boot
 . Boot from Proxmox flashdrive
 . Advanced Options > memtest86+ (run overnight)
+. If no errors Select “Install Proxmox VE” and verify it begins the installation process (if errors, RMA device)
+.. Accept EULA
+.. Install to /dev/sda (120 GiB SSD on my Vault)
+.. Country US / TZ Denver (no UTC :face-palm:)
+.. Password / email
+.. Network configurations:
+... Interface: enp1s0
+... Hostname:
+... IP CIDR: 192.168.100.2/24
+... Gateway: 192.168.100.1
+... DNS: 127.0.0.1
+.. Accept and begin installation.  Should reboot to login prompt 3after installation completes
+.. Login with user “root” and the password entered during installation
 
 Continue installation on device per https://protectli.com/kb/proxmox-ve-on-the-vault/
 .. Insert the USB installation drive into a USB port on the Vault
@@ -48,10 +66,27 @@ Continue installation on device per https://protectli.com/kb/proxmox-ve-on-the-v
 .. Note the IP Address of the unit
 .. Login with user “root” and the password entered during installation
 
-== 2. Install OPNsense
+== 3. Install OPNsense
+. Setup network bridges with an addaption of the following /etc/network/interfaces configuration:
+---
+auto vmbr0
+iface vmbr0 inet dhcp
+    bridge_ports eth0
+    bridge_stp off
+    bridge_fd 0
+
+iface eth1.303 inet manual
+    vlan-raw-device eth1
+
+auto vmbr303
+iface vmbr303 inet manual
+        bridge_ports eth1.303
+        bridge_stp off
+        bridge_fd 0
+---
 . Download amd64 / vga image from https://opnsense.org/download/
 . Flash to USB drive with: `sudo dd if=OPNsense-22.1.2-OpenSSL-vga-amd64.img of=/dev/sdb bs=16k`
-. Install in Proxmox VM with interfaces bridged 
+. Install in Proxmox VM with interfaces bridged
 
 = References
 - https://www.reddit.com/r/Proxmox/comments/q4rs5h/proxmox_on_protectli_pfsense_and_pihole_on_its/
